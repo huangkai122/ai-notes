@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+.pytest_cache/
+dist/
+*.py[cod]
+*.egg-info/
+.ainotes/
+.env
+.env.*
+*.kdbx
+*.age
+/.ainotes/index.db*
+/.ainotes/.index-*.tmp*
+/notes/**/*.tmp
+
+# Vault and personal Agent configuration
+/notes/
+/.workbuddy/
+/.codex/
+/.mcp.json

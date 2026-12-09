@@ -1,0 +1,39 @@
+[project]
+name = "ainotes"
+version = "0.1.0"
+description = "Local Markdown notes for people and AI agents"
+requires-python = ">=3.12"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "src/ainotes/web_assets/PHOSPHOR-LICENSE.txt"]
+dependencies = [
+    "markdown-it-py>=3,<5",
+    "mcp>=1.18,<2",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.8,<3",
+    "pyyaml>=6.0.2,<7",
+    "rich>=13,<16",
+    "tomlkit>=0.13,<1",
+    "typer>=0.16,<1",
+]
+
+[project.scripts]
+ainotes = "ainotes.cli:main"
+ainotes-mcp = "ainotes.mcp_server:main"
+
+[project.urls]
+Repository = "https://github.com/huangkai122/ai-notes"
+Issues = "https://github.com/huangkai122/ai-notes/issues"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ainotes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

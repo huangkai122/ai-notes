@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AiNotes 笔记库</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="笔记库导航">
+        <a class="brand" href="#" aria-label="AiNotes 首页">
+          <span class="brand-mark"><svg aria-hidden="true"><use href="/assets/icons.svg#notebook"></use></svg></span>
+          <span class="brand-name">AiNotes</span>
+        </a>
+        <div class="sidebar-content">
+          <nav class="sections" aria-label="笔记类型">
+            <h2 class="sidebar-heading">笔记库</h2>
+            <button class="nav-item" data-type="" aria-pressed="true"><svg aria-hidden="true"><use href="/assets/icons.svg#squares-four"></use></svg>全部笔记</button>
+            <button class="nav-item" data-type="fact" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#note"></use></svg>事实卡</button>
+            <button class="nav-item" data-type="session" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#clock-counter-clockwise"></use></svg>会话摘要</button>
+            <button class="nav-item" data-type="topic" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#bookmark-simple"></use></svg>主题页</button>
+            <button class="nav-item" data-type="asset" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#key"></use></svg>资产卡</button>
+          </nav>
+          <section id="sidebar-tags" class="sidebar-tags" hidden aria-label="常用标签">
+            <h2 class="sidebar-heading">常用标签</h2>
+            <div id="quick-tags" class="quick-tags"></div>
+          </section>
+        </div>
+        <div class="vault">
+          <span class="vault-icon"><svg aria-hidden="true"><use href="/assets/icons.svg#folder-notch"></use></svg></span>
+          <div class="vault-label"><span>本地笔记库</span><strong id="vault-name">AiNotes</strong></div>
+        </div>
+      </aside>
+
+      <header class="topbar">
+        <a class="brand mobile-brand" href="#" aria-label="AiNotes 首页">
+          <span class="brand-mark"><svg aria-hidden="true"><use href="/assets/icons.svg#notebook"></use></svg></span>
+          <span class="brand-name">AiNotes</span>
+        </a>
+        <label class="search">
+          <svg aria-hidden="true"><use href="/assets/icons.svg#magnifying-glass"></use></svg>
+          <input id="search" type="search" placeholder="搜索标题或正文" aria-label="搜索笔记" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <div class="topbar-actions">
+          <button id="reindex" class="button icon-button" title="重建索引" aria-label="重建索引">
+            <svg aria-hidden="true"><use href="/assets/icons.svg#arrows-clockwise"></use></svg>
+          </button>
+          <button id="new-note" class="button primary">
+            <svg aria-hidden="true"><use href="/assets/icons.svg#plus"></use></svg>新建笔记
+          </button>
+        </div>
+      </header>
+
+      <main id="main">
+        <section id="library" class="library" aria-labelledby="library-title">
+          <header class="library-header">
+            <div>
+              <h1 id="library-title">全部笔记</h1>
+              <p id="list-summary" class="list-summary" aria-live="polite">正在读取笔记库</p>
+            </div>
+            <div class="filters" aria-label="筛选笔记">
+              <label class="filter">
+                <svg aria-hidden="true"><use href="/assets/icons.svg#folder-notch"></use></svg>
+                <select id="project-filter" aria-label="按项目筛选"><option value="">全部项目</option></select>
+              </label>
+              <label class="filter">
+                <svg aria-hidden="true"><use href="/assets/icons.svg#tag"></use></svg>
+                <select id="tag-filter" aria-label="按标签筛选"><option value="">全部标签</option></select>
+              </label>
+              <label class="filter">
+                <svg aria-hidden="true"><use href="/assets/icons.svg#archive"></use></svg>
+                <select id="status-filter" aria-label="按状态筛选">
+                  <option value="active">活跃</option>
+                  <option value="archived">已归档</option>
+                </select>
+              </label>
+            </div>
+          </header>
+          <p id="library-state" class="workspace-message" role="status" hidden></p>
+          <div id="cards" class="cards" aria-label="笔记列表"></div>
+          <div class="more"><button id="more" class="button" hidden>加载更多</button></div>
+        </section>
+
+        <section id="reader" class="reader" aria-label="笔记阅读页" hidden>
+          <header class="reader-header">
+            <a class="back-link" href="#"><svg aria-hidden="true"><use href="/assets/icons.svg#arrow-left"></use></svg>返回笔记库</a>
+            <div id="reader-actions" class="reader-actions" hidden>
+              <button id="archive-note" class="button"><svg aria-hidden="true"><use href="/assets/icons.svg#archive"></use></svg><span>归档</span></button>
+              <button id="link-note" class="button"><svg aria-hidden="true"><use href="/assets/icons.svg#link-simple"></use></svg>关联笔记</button>
+              <button id="append-note" class="button primary"><svg aria-hidden="true"><use href="/assets/icons.svg#pencil-line"></use></svg>追加内容</button>
+            </div>
+          </header>
+          <p id="reader-state" class="workspace-message" role="status"></p>
+          <article id="document" class="document" hidden>
+            <div id="note-meta" class="note-meta"></div>
+            <h1 id="note-title" tabindex="-1"></h1>
+            <div id="note-byline" class="note-byline"></div>
+            <div id="note-tags" class="note-tags"></div>
+            <dl id="asset-meta" class="asset-meta" hidden></dl>
+            <div id="markdown" class="markdown"></div>
+            <section id="outgoing-section" class="connections" hidden>
+              <h2>关联笔记</h2>
+              <ul id="outgoing"></ul>
+            </section>
+            <section class="connections">
+              <h2>反向链接</h2>
+              <ul id="backlinks"></ul>
+              <p id="no-backlinks" class="muted">暂无反向链接</p>
+            </section>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="editor" aria-labelledby="editor-heading">
+      <form id="editor-form">
+        <header class="dialog-header">
+          <h2 id="editor-heading">新建笔记</h2>
+          <button type="button" class="button icon-button close-dialog" aria-label="关闭">
+            <svg aria-hidden="true"><use href="/assets/icons.svg#x"></use></svg>
+          </button>
+        </header>
+        <div class="dialog-body">
+          <label class="field">
+            <span>标题</span><input name="title" required autocomplete="off" autofocus>
+          </label>
+          <div id="editor-details">
+            <div class="form-row">
+              <label class="field">
+                <span>类型</span>
+                <select name="type"><option value="fact">事实卡</option><option value="session">会话摘要</option><option value="topic">主题页</option><option value="asset">资产卡</option></select>
+              </label>
+              <label class="field"><span>项目</span><input name="project" list="project-options" autocomplete="off"></label>
+            </div>
+            <datalist id="project-options"></datalist>
+            <label class="field"><span>标签</span><input name="tags" placeholder="用逗号分隔" autocomplete="off"></label>
+            <div id="asset-fields" class="form-row" hidden>
+              <label class="field"><span>凭证引用</span><input name="secret_ref" placeholder="env:NAME" autocomplete="off"></label>
+              <label class="field"><span>遮盖指纹</span><input name="fingerprint" placeholder="abcd...1234" autocomplete="off"></label>
+            </div>
+          </div>
+          <label class="field">
+            <span>Markdown 正文</span><textarea name="body" rows="8" placeholder="写下值得保留的内容"></textarea>
+          </label>
+          <p class="form-error" role="alert" hidden></p>
+        </div>
+        <footer class="dialog-actions">
+          <button type="button" class="button close-dialog">取消</button>
+          <button class="button primary" type="submit">保存笔记</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="link-dialog" aria-labelledby="link-heading">
+      <form id="link-form">
+        <header class="dialog-header">
+          <h2 id="link-heading">关联笔记</h2>
+          <button type="button" class="button icon-button close-dialog" aria-label="关闭">
+            <svg aria-hidden="true"><use href="/assets/icons.svg#x"></use></svg>
+          </button>
+        </header>
+        <div class="dialog-body">
+          <label class="field">
+            <span>目标笔记</span>
+            <input id="link-target" name="target" required list="link-options" placeholder="搜索标题或输入笔记 ID" autocomplete="off" autofocus>
+          </label>
+          <datalist id="link-options"></datalist>
+          <p class="form-error" role="alert" hidden></p>
+        </div>
+        <footer class="dialog-actions">
+          <button type="button" class="button close-dialog">取消</button>
+          <button class="button primary" type="submit">添加关联</button>
+        </footer>
+      </form>
+    </dialog>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
